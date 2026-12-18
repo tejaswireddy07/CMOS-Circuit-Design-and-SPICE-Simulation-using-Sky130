@@ -70,13 +70,7 @@ The threshold voltage changes with the source-to-body voltage due to the body ef
 
 ### Body Effect Equation
 
-[
-V_T=V\_{T0}+\gamma
-\left[
-\sqrt{|2\phi_F+V\_{SB}|}
--\sqrt{|2\phi_F|}
-\right]
-]
+VT = VT0 + γ · ( √(2φF + VSB) − √(2φF) )
 
 Where:
 
@@ -96,14 +90,10 @@ As VSB increases, the reverse bias between the source and body increases. This i
 When the NMOS transistor is ON and the drain-to-source voltage is sufficiently small, it operates in the linear or resistive region.
 
 ### Operating Condition
+  
+  Vgs > Vt
 
-[
-V\_{GS}>V_T
-]
-
-[
-V\_{DS}\<V\_{GS}-V_T
-]
+Vds < Vgs < vt
 
 In this region, the transistor behaves approximately like a voltage-controlled resistor.
 
@@ -116,10 +106,7 @@ The channel voltage varies from source to drain.
 
 The effective gate-to-channel voltage is:
 
-[
-V\_{GC}(x)=V\_{GS}-V(x)
-]
-
+ Vgc(x)=Vgs-v(x)
 The channel charge decreases from source to drain because the local gate-to-channel voltage decreases.
 
 ---
@@ -132,15 +119,11 @@ When the drain-end gate-to-channel voltage reaches the threshold voltage, pinch-
 
 ### Saturation Boundary
 
-[
-V\_{DS(sat)}=V\_{GS}-V_T
-]
+Vds(sat) = Vgs-Vt
 
 ### Saturation Condition
-
-[
-V\_{DS}\geq V\_{GS}-V_T
-]
+ 
+ VDS ≥ VGS − VT
 
 In the ideal long-channel model, the drain current becomes approximately independent of VDS after the transistor enters saturation.
 
@@ -152,49 +135,26 @@ The drain current is related to the inversion charge, carrier mobility and elect
 
 ### Channel Charge
 
-[
-Q_i(x)=-C\_{ox}[V\_{GS}-V(x)-V_T]
-]
+Qi(x)=-Cox[vgs-v(x)-vt]
 
-Where:
-
-[
-C\_{ox}=\frac{\epsilon\_{ox}}{t\_{ox}}
-]
+where :
+Cox = εox / tox
 
 ### Linear Region Drain Current
-
-[
-I_D=\mu_n C\_{ox}\frac{W}{L}
-\left[
-(V\_{GS}-V_T)V\_{DS}
--\frac{V\_{DS}^2}{2}
-\right]
-]
+ID = μn · Cox · (W/L) · [ (VGS − VT) · VDS − VDS² / 2 ]        valid for VDS ≤ VGS − VT
 
 Defining:
-
-[
-k_n=\mu_n C\_{ox}\frac{W}{L}
-]
+kn = μn · Cox · (W/L)
 
 The equation becomes:
-
-[
-I_D=k_n
-\left[
-(V\_{GS}-V_T)V\_{DS}
--\frac{V\_{DS}^2}{2}
-\right]
-]
+ID = kn · [ (VGS − VT) · VDS − VDS² / 2 ]
 
 ### Saturation Region Drain Current
 
 For an ideal long-channel NMOS:
+ ID,sat = (kn / 2) · (VGS − VT)²
+       = (1/2) · μn · Cox · (W/L) · (VGS − VT)²
 
-[
-I_D=\frac{k_n}{2}(V\_{GS}-V_T)^2
-]
 
 These equations provide the theoretical foundation for analysing the ID–VDS characteristics.
 
@@ -308,7 +268,31 @@ The directory contains different SPICE files used for NMOS and CMOS inverter sim
 ```bash
 vim day1_nfet_idvds_L2_W5.spice
 ```
+* Model Description
+.param temp=27
 
+* Including SKY130 library files
+.lib "sky130_fd_pr/models/sky130.lib.spice" tt
+
+* Netlist Description
+XM1 Vdd n1 0 0 sky130_fd_pr__nfet_01v8 w=5 l=2
+
+R1 n1 in 55
+
+Vdd vdd 0 1.8V
+Vin in 0 1.8V
+
+* Simulation commands
+.op
+.dc Vdd 0 1.8 0.1 Vin 0 1.8 0.2
+
+.control
+run
+display
+setplot dc1
+.endc
+
+.end
 The netlist contains the NMOS transistor declaration, model library, voltage sources and DC simulation commands.
 
 ### Step 5: Execute the Simulation
