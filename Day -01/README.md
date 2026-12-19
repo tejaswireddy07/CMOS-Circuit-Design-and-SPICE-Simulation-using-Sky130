@@ -50,15 +50,15 @@ When the gate-to-source voltage reaches the threshold voltage, a conducting chan
 
 ### Important Parameters
 
-| Parameter | Description             |
+| Parameter | Description |
 | --------- | ----------------------- |
-| VGS       | Gate-to-source voltage  |
-| VDS       | Drain-to-source voltage |
-| VSB       | Source-to-body voltage  |
-| VT        | Threshold voltage       |
-| W         | Channel width           |
-| L         | Channel length          |
-| ID        | Drain current           |
+| VGS | Gate-to-source voltage |
+| VDS | Drain-to-source voltage |
+| VSB | Source-to-body voltage |
+| VT | Threshold voltage |
+| W | Channel width |
+| L | Channel length |
+| ID | Drain current |
 
 ---
 
@@ -70,7 +70,9 @@ The threshold voltage changes with the source-to-body voltage due to the body ef
 
 ### Body Effect Equation
 
+```text
 VT = VT0 + γ · ( √(2φF + VSB) − √(2φF) )
+```
 
 Where:
 
@@ -90,10 +92,14 @@ As VSB increases, the reverse bias between the source and body increases. This i
 When the NMOS transistor is ON and the drain-to-source voltage is sufficiently small, it operates in the linear or resistive region.
 
 ### Operating Condition
-  
-  Vgs > Vt
 
-Vds < Vgs < vt
+```text
+VGS > VT
+```
+
+```text
+VDS < VGS - VT
+```
 
 In this region, the transistor behaves approximately like a voltage-controlled resistor.
 
@@ -106,7 +112,10 @@ The channel voltage varies from source to drain.
 
 The effective gate-to-channel voltage is:
 
- Vgc(x)=Vgs-v(x)
+```text
+VGC(x) = VGS - V(x)
+```
+
 The channel charge decreases from source to drain because the local gate-to-channel voltage decreases.
 
 ---
@@ -119,11 +128,15 @@ When the drain-end gate-to-channel voltage reaches the threshold voltage, pinch-
 
 ### Saturation Boundary
 
-Vds(sat) = Vgs-Vt
+```text
+VDS(sat) = VGS - VT
+```
 
 ### Saturation Condition
- 
- VDS ≥ VGS − VT
+
+```text
+VDS ≥ VGS - VT
+```
 
 In the ideal long-channel model, the drain current becomes approximately independent of VDS after the transistor enters saturation.
 
@@ -135,26 +148,53 @@ The drain current is related to the inversion charge, carrier mobility and elect
 
 ### Channel Charge
 
-Qi(x)=-Cox[vgs-v(x)-vt]
+```text
+Qi(x) = -Cox · [VGS - V(x) - VT]
+```
 
-where :
+where:
+
+```text
 Cox = εox / tox
+```
 
 ### Linear Region Drain Current
-ID = μn · Cox · (W/L) · [ (VGS − VT) · VDS − VDS² / 2 ]        valid for VDS ≤ VGS − VT
+
+```text
+ID = μn · Cox · (W/L) · [(VGS - VT) · VDS - VDS²/2]
+```
+
+Valid for:
+
+```text
+VDS ≤ VGS - VT
+```
 
 Defining:
+
+```text
 kn = μn · Cox · (W/L)
+```
 
 The equation becomes:
-ID = kn · [ (VGS − VT) · VDS − VDS² / 2 ]
+
+```text
+ID = kn · [(VGS - VT) · VDS - VDS²/2]
+```
 
 ### Saturation Region Drain Current
 
 For an ideal long-channel NMOS:
- ID,sat = (kn / 2) · (VGS − VT)²
-       = (1/2) · μn · Cox · (W/L) · (VGS − VT)²
 
+```text
+ID,sat = (kn / 2) · (VGS - VT)²
+```
+
+Equivalent expression:
+
+```text
+ID,sat = (1/2) · μn · Cox · (W/L) · (VGS - VT)²
+```
 
 These equations provide the theoretical foundation for analysing the ID–VDS characteristics.
 
@@ -216,11 +256,11 @@ sky130_fd_pr__nfet_01v8
 
 ### Process Corners
 
-| Corner | Description     |
+| Corner | Description |
 | ------ | --------------- |
-| TT     | Typical-Typical |
-| SS     | Slow-Slow       |
-| FF     | Fast-Fast       |
+| TT | Typical-Typical |
+| SS | Slow-Slow |
+| FF | Fast-Fast |
 
 These corners represent different transistor performance conditions caused by manufacturing variations.
 
@@ -268,6 +308,8 @@ The directory contains different SPICE files used for NMOS and CMOS inverter sim
 ```bash
 vim day1_nfet_idvds_L2_W5.spice
 ```
+
+```spice
 * Model Description
 .param temp=27
 
@@ -291,8 +333,9 @@ run
 display
 setplot dc1
 .endc
-
 .end
+```
+
 The netlist contains the NMOS transistor declaration, model library, voltage sources and DC simulation commands.
 
 ### Step 5: Execute the Simulation
@@ -352,7 +395,6 @@ The DC sweep simulation generates multiple output-characteristic curves for diff
 The following waveform represents the final simulation result obtained during the lab.
 
 <img width="1897" height="1010" alt="day1" src="https://github.com/user-attachments/assets/2624e1fb-5ec3-47c4-8a08-5034ae193f13" />
-
 
 **Result:** The NMOS output characteristics are successfully generated using the Sky130 transistor model and Ngspice.
 
