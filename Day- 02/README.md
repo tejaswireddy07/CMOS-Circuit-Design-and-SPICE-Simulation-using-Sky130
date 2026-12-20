@@ -1,4 +1,4 @@
-# Day 2: CMOS Circuit Design and SPICE Simulation using Sky130
+# Day 2:CMOS Circuit Design and SPICE Simulation using Sky130
 
 ## Overview
 
@@ -446,7 +446,6 @@ plot -vdd#branch
 - Understood CMOS inverter voltage gain and switching behaviour.
 
 ---
-
 ## Conclusion
 
 Day 2 covers short-channel MOSFET characteristics, velocity saturation and CMOS inverter operation.
