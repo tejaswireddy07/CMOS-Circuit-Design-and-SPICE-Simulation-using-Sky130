@@ -8,23 +8,6 @@ The study covers Voltage Transfer Characteristics (VTC), switching threshold vol
 
 Practical experiments are performed using the Sky130 PDK and Ngspice.
 
-## Table of Contents
-
-1. CMOS Inverter VTC
-2. Effect of Transistor Sizing
-3. Switching Threshold Voltage
-4. CMOS Inverter Operating Regions
-5. Switching Threshold Derivation
-6. Transient Analysis
-7. Propagation Delay
-8. CMOS Inverter Switching Characteristics and Clock Buffer Design
-9. Important Equations
-10. Practical Lab Implementation
-11. Simulation Results
-12. Key Learnings
-
----
-
 ## 1. CMOS Inverter VTC
 
 A CMOS inverter consists of one PMOS and one NMOS transistor connected in a complementary configuration.
