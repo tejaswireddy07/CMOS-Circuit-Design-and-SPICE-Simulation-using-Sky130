@@ -1,4 +1,4 @@
-# Day 3: CMOS Circuit Design and SPICE Simulation using Sky130
+# Day 3:CMOS Circuit Design and SPICE Simulation using Sky130
 
 ## Overview
 
